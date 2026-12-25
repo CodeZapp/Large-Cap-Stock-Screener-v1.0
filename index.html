@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Large-Cap Stock Evaluator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header>
+  <h1>Stock Evaluator &amp; Entry-Price Screener</h1><span class="badge">NSE Large-Cap Alpha</span><span class="sp"></span>
+  <select id="sample" aria-label="Load Sample Stock"><option value="">Load Sample Stock</option></select>
+  <button id="clear">Clear All</button>
+</header>
+<main>
+<section>
+  <div class="seg" role="group" aria-label="Depth of analysis"><button data-m="snap">Express Scan (~60 Sec)<small>A few key numbers</small></button><button data-m="full">Full Research<small>Every metric</small></button></div>
+  <p id="stamp" hidden></p>
+  <div class="card snapOnly"><label for="cmp">Current share price (₹)</label><input id="cmp" type="number" step="any"></div>
+  <details><summary>Where do I get these numbers?</summary><ul id="guide"></ul></details>
+  <div class="card"><label for="sector">NSE Sector</label><select id="sector"></select></div>
+  <div class="card"><h2>Fundamentals</h2><div class="grid" id="funds"></div></div>
+  <div class="card fullOnly"><h2>Last 3 sessions (₹)</h2><table id="ohlc"></table><p class="note">The latest close is used as the Current Market Price (CMP).</p></div>
+  <div class="card"><h2>Trend, momentum and liquidity</h2><div class="grid" id="tech"></div></div>
+</section>
+<section id="out" aria-live="polite"></section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root{--bg:#F1F5F9;--blue:#2563EB;--navy:#0B1F3A}
+header{background:var(--navy);color:#fff;border:0;position:sticky;top:0;z-index:5;padding:14px 24px}
+header .badge{color:#93C5FD;border-color:#3B5B8C}header select,header button{color:var(--ink);border-radius:8px}
+.card,details{border-radius:14px;padding:18px;box-shadow:0 1px 2px #0f172a0d,0 8px 24px #0f172a0a}
+input,select,button{border-radius:8px;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb26;outline:0}
+.seg{display:flex;gap:4px;background:#E2E8F0;padding:4px;border-radius:12px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;font-weight:600}.seg small{display:block;font-weight:400;color:var(--mute)}
+.seg .on{background:#fff;color:var(--blue);box-shadow:0 2px 6px #0f172a1a}
+.snap .fullOnly,.full .snapOnly{display:none}
+#stamp{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px;margin-bottom:12px;font-size:12px}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring{--p:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fff 60%,#0000 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);transition:--p .6s}
+.ring b{font:700 30px 'JetBrains Mono',monospace}
+.verdict{border-top:0}.pill{color:#0F172A;border-radius:99px}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.tr div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#F8FAFC;transition:transform .2s,box-shadow .2s}
+.tr div:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0f172a14}.tr b{display:block;font:700 18px 'JetBrains Mono',monospace}
+.in>*{animation:up .45s ease both}.in>:nth-child(2){animation-delay:.08s}.in>:nth-child(3){animation-delay:.16s}.in .ring{animation:fill .9s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes fill{from{--p:0}}
+.bar i{transition:width .5s}summary{padding:2px}details[open]>div{animation:up .3s ease}
+.i{width:16px;height:16px;padding:0;margin-left:5px;border:1px solid #93C5FD;border-radius:50%;color:var(--blue);font:italic 700 11px/14px Georgia,serif;cursor:help}
+#tip{position:fixed;z-index:9;max-width:240px;background:var(--navy);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+label{display:inline}
